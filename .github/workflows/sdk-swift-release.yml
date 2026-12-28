@@ -73,7 +73,28 @@ jobs:
           python -m pip install --disable-pip-version-check "PyYAML>=6.0"
           sudo apt-get update
           sudo apt-get install -y libltdl-dev
+      - name: Start owned PostgreSQL test fixture
+        run: |
+          set -euo pipefail
+          docker run -d --name snaplink-postgres \
+            -e POSTGRES_DB=sso_test \
+            -e POSTGRES_USER=sso \
+            -e POSTGRES_PASSWORD=sso \
+            -p 127.0.0.1:5432:5432 \
+            postgres:16-alpine -c max_connections=400
+          for attempt in $(seq 1 30); do
+            if docker exec snaplink-postgres pg_isready -U sso -d sso_test >/dev/null 2>&1; then
+              exit 0
+            fi
+            sleep 1
+          done
+          docker logs snaplink-postgres >&2
+          exit 1
       - name: Run the complete repository gate
+        env:
+          SSO_TEST_POSTGRES_DSN: postgres://sso:sso@127.0.0.1:5432/sso_test?sslmode=disable
+          SSO_TEST_POSTGRES_DIALECT: postgres
+          GOFLAGS: -p=2
         run: make ci
 
   verify-swift:
