@@ -79,7 +79,7 @@ jobs:
   verify-swift:
     name: Swift tests and Apple target builds
     needs: plan
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v4
         with:
@@ -137,7 +137,7 @@ jobs:
   verify-install:
     name: Verify the published GitHub SwiftPM tag
     needs: [plan, publish]
-    runs-on: macos-14
+    runs-on: macos-15
     permissions:
       contents: read
     steps:
