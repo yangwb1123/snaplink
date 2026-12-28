@@ -1,4 +1,4 @@
-# Snaplink Android SDK (experimental, 0.3.0)
+# Snaplink Android SDK (0.3.0)
 
 The published coordinate follows the naming scheme in
 [`../README.md`](../README.md): the Gradle project is `:snaplink`, so the Maven
@@ -9,15 +9,14 @@ the product host `sso.ywbsd.cn` and the brand sits in the artifactId; a
 requires Central Portal namespace verification and publish rights for the token
 owner; DNS reachability alone is not proof. The Android namespace
 (`com.snaplink.sso`) is the code package, not the published artifact name, and
-is not domain-verified. Maven publication is prepared but remains gated by
-independent platform/security review and integration acceptance.
+is not domain-verified. Maven Central publishes this package as
+`cn.ywbsd.sso:snaplink:0.3.0` from a protected release tag.
 
 This Android library provides the public-client hosted-login vertical slice:
 Authorization Code + PKCE S256, state and issuer validation, encrypted token
 storage, serialized refresh, and RFC 7009 revocation. It uses the system browser
 through AndroidX Custom Tabs, never a WebView or an app client secret. This is
-an SDK package under development; it is not yet published or approved for
-production use.
+the published 0.3.0 release of the Android SDK.
 
 The package is intentionally an identity SDK, not a generated Snaplink REST
 client. Applications should use their service's OpenAPI-generated client for

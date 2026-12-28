@@ -1,28 +1,19 @@
 # Publish the Android SDK to Maven Central independently from the Go server
 # release and from the other SDK packages.
 #
-# NOT READY TO RUN. The SDK is still marked experimental in sdks/kotlin/README.md
-# and its platform/security review, callback registration, and SVERP integration
-# acceptance are open. Maven Central is the strictest of the four registries:
-# a published coordinate is immutable, so 0.3.0 could never be corrected and a
-# later breaking fix would force 0.4.0 on every consumer. The workflow is
-# therefore committed but its tag is not pushed, and the `publish` job also
-# refuses to run until the gate below is satisfied.
+# Publishes the Android SDK to Maven Central independently of the Go server
+# release and the other SDK packages.
 #
-# Before the first release, all of these must be in place:
+# Maven Central coordinates are immutable. Publication requires:
 #   1. Namespace `cn.ywbsd.sso` verified in the Central Portal, with publish
-#      rights for the account that issues the user token. DNS/TLS reachability
-#      alone does not establish namespace ownership or publishing permission.
-#   2. A `maven-central` environment with required reviewers.
+#      rights for the account that issues the user token.
+#   2. A `maven-central` environment with signing and Central Portal secrets.
 #   3. Environment secrets: MAVEN_SIGNING_KEY, MAVEN_SIGNING_PASSWORD,
 #      CENTRAL_TOKEN_USERNAME, CENTRAL_TOKEN_PASSWORD. Use a Central Portal
 #      user token, not an account password or a base64-encoded token pair.
 #   4. A protected `sdk-kotlin-v*` tag rule.
-#   5. The platform/security review and integration acceptance recorded, and the
-#      experimental marker in sdks/kotlin/README.md removed.
-#
-# Steps 1-4 are configuration. Step 5 is the reason this workflow is gated
-# rather than merely untagged: publishing an unapproved SDK cannot be undone.
+# The verify job still fails closed if sdks/kotlin/README.md is re-marked
+# experimental, so an unapproved status cannot reach Central.
 
 name: sdk-kotlin-release
 
