@@ -91,7 +91,7 @@ jobs:
         env:
           SSO_TEST_POSTGRES_DSN: postgres://sso:sso@127.0.0.1:5432/sso_test?sslmode=disable
           SSO_TEST_POSTGRES_DIALECT: postgres
-          GOFLAGS: -p=2
+          GOFLAGS: -p=1
         run: make ci
 
   verify-swift:
