@@ -59,9 +59,11 @@ public final class SnaplinkSystemBrowser {
                 presentationContextProvider: presentationContextProvider,
                 prefersEphemeralSession: prefersEphemeralSession
             )
-        } onCancel: { [weak self] in
+        } onCancel: {
             cancellation.cancel()
-            Task { @MainActor in self?.cancelAuthorization(id: authorizationID) }
+            Task { @MainActor [weak self] in
+                self?.cancelAuthorization(id: authorizationID)
+            }
         }
     }
 

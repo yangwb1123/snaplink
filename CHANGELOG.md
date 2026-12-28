@@ -63,9 +63,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   verification and RFC 8705 mTLS sender-constraints are NOT implemented, because
   WebCrypto cannot read the peer certificate — a `DPoP`-scheme request is
   refused rather than downgraded. EdDSA needs an injected `eddsaVerify`; every
-  other asymmetric alg in the server's set imports natively. Published as 0.4.0.
+  other asymmetric alg in the server's set imports natively. Published as 0.4.1.
 
 ### Fixed
+- TypeScript SDK: restore package repository metadata in 0.4.1 so npm
+  provenance validation can match the GitHub source. The 0.4.0 tag was not
+  published.
 - TypeScript SDK: `preferences.ts`, `entitlement.ts` and `license-file.ts` were
   missing from the `tsconfig.json` include list, so `npm run typecheck` and
   `npm run build` never covered them, and from the `package.json` files list, so
